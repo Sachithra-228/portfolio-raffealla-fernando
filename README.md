@@ -1,37 +1,90 @@
-# Raffealla Fernando: portfolio concept (pitch preview)
+<p align="center">
+  <img src="docs/hero.jpg" alt="Raffealla Fernando portfolio: the hero with a large wordmark across her portrait" width="100%">
+</p>
 
-Static page: `index.html`, `style.css`, `script.js`, `assets/`. No build step, no libraries (only Google Fonts).
-Open `index.html` through any static server, or drop the folder on Vercel/Netlify.
-It is marked `noindex` so search engines skip it. **Do not publish it before she has seen and approved it.**
+<h1 align="center">Raffealla Fernando</h1>
+<p align="center"><b>A concept portfolio for a Sri Lankan fashion photographer and creative director.</b><br>
+Static, scroll-driven and mobile-friendly. Plain HTML, CSS and JavaScript, no build step.</p>
+
+<p align="center">
+  <img alt="Static site" src="https://img.shields.io/badge/site-static-0d0d0d?style=flat-square">
+  <img alt="No build" src="https://img.shields.io/badge/build-none-0d0d0d?style=flat-square">
+  <img alt="Mobile friendly" src="https://img.shields.io/badge/mobile-friendly-8a2a2f?style=flat-square">
+  <img alt="Status" src="https://img.shields.io/badge/status-concept%20preview-6c675f?style=flat-square">
+</p>
+
+---
+
+## What it looks like
+
+A magazine-style page in ivory, ink black and oxblood, set in Bodoni Moda and Jost, with every section reacting to scroll.
+
+<p align="center">
+  <img src="docs/gallery.jpg" alt="Selected frames: a pinned horizontal film strip of her photographs" width="100%">
+</p>
+
+<p align="center">
+  <img src="docs/ventures.jpg" alt="Beyond the camera: Elevare magazine, the RFCC calendar, FELLA and Viv by FELLA" width="49%">
+  <img src="docs/polaroids.jpg" alt="Behind the lens: polaroids from on set and a Canon workshop" width="49%">
+</p>
+
+<p align="center">
+  <img src="docs/awards.jpg" alt="Recognised worldwide: award cards that stack as you scroll" width="100%">
+</p>
+
+### On a phone
+
+<p align="center">
+  <img src="docs/mobile.jpg" alt="The page on a phone: hero, swipeable gallery and awards" width="100%">
+</p>
 
 ## What scrolls and moves
+
 | Section | Effect |
 |---|---|
-| Hero | Pinned stage: wordmark splits upward, portrait grows slightly, badge spins with scroll |
+| Hero | Pinned stage: the wordmark splits upward, the portrait grows slightly, the badge spins with scroll |
 | Ticker | Two rows run with your scroll in opposite directions |
-| Statement | Pinned: words light up one by one |
-| Numbers | Count up, columns drift at different speeds |
-| Work | Pinned horizontal film strip (swipeable strip on phones), photos drift inside their frames, click for a lightbox |
-| Awards | Cards stack; earlier ones shrink and dim as the next arrives |
-| Ventures | Bento grid, line art draws itself, Elevare cover drifts |
-| Story | Timeline line draws as you scroll |
+| Statement | Pinned: the words light up one by one |
+| Numbers | Count up, with columns drifting at different speeds |
+| Work | Pinned horizontal film strip (a swipeable strip on phones), photos drift inside their frames, click for a lightbox |
+| Awards | Cards stack, and earlier ones shrink and dim as the next one arrives |
+| Ventures | Bento grid, line art that draws itself, the Elevare cover drifts |
+| Story | The timeline line draws as you scroll |
 | Behind the lens | Polaroids drift at different speeds |
 | Contact | Oxblood panel with her portrait |
 
-Everything above is switched off for `prefers-reduced-motion`, and the page is fully readable with JavaScript disabled.
+All of it is switched off for `prefers-reduced-motion`, and the page stays fully readable with JavaScript disabled. Pinned scrolling falls back to native swiping on touch screens. The film grain is turned off on phones.
 
-## Where every fact and image comes from
-**Facts**
-- LinkedIn (linkedin.com/in/raffealla-fernando-0b9990192): titles and dates, Elevare Editor in Chief, the Envision'26 and workshop posts.
-- 1839 Awards artist profile (1839awards.com/artists/raffealla-fernando): "14-time award winner", awards, fashion weeks, Cannes red carpet, FELLA, Viv by FELLA, RFCC calendar (13th year), Idea Bloom, art therapy, Ceylon Women ambassador (2024), WICCI SAARC member (2025).
+## Run it
 
-**Images (14 files in `assets/`), all taken from her own public pages for this private pitch**
-- `portrait.jpg`: her profile photo on her 1839 Awards page.
-- `photos/` (13 files): downloaded from her own public LinkedIn posts, 800 px wide, compressed.
-  - Her shoots: `fashion-red`, `editorial-purple`, `concept-aquarium`, `editorial-white`, `campaign-tree` (credited in her captions); `portrait-floral`, `beauty-pink`, `people-steps` (from her posts about those shoots).
-  - Photos *of* her, labelled as behind the scenes, never as her frames: `bts-gold`, `bts-teal`, `lecture-canon`.
-  - `elevare-cover`: a photo of the Elevare volume 05 cover, used on the magazine card only.
-- Left out on purpose: her Easter Sunday Attack award entry, event photos from other people's posts, and any frame she did not shoot.
-- These are web-size copies. **Ask her for the original, high-resolution files** and replace them (same file names) before anything goes live. Subjects in her photos are not named on the page.
+```powershell
+python -m http.server 8000
+```
 
-**Also not on the page:** testimonials, prices, email or phone (none are public), celebrity client names, and the "Nude" focus area listed on her 1839 profile. Have her confirm all copy.
+Then open http://localhost:8000. Any static host works too (Vercel, Netlify, GitHub Pages).
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole page |
+| `style.css` | Layout, type and every scroll effect (scoped under `html.anim`) |
+| `script.js` | One scroll loop for all effects, plus the lightbox, menu and cursor |
+| `assets/portrait.jpg` | Hero portrait |
+| `assets/photos/` | The 13 photographs on the page |
+| `docs/` | Screenshots used in this README |
+
+To swap in final, high-resolution photos, replace the files in `assets/` and keep the same file names.
+
+## Content sources
+
+- **Facts:** her LinkedIn profile (titles and dates, Elevare Editor in Chief, the Envision'26 and workshop posts) and her 1839 Awards artist profile (awards, fashion weeks, ventures). Nothing is invented: no testimonials, prices, contact details or client names.
+- **Images:** `portrait.jpg` comes from her 1839 Awards profile. The files in `assets/photos/` come from her own public LinkedIn posts, resized to 800 px wide.
+  - Her shoots: `fashion-red`, `editorial-purple`, `concept-aquarium`, `editorial-white`, `campaign-tree`, `portrait-floral`, `beauty-pink`, `people-steps`.
+  - Behind-the-scenes photographs of her (not her frames): `bts-gold`, `bts-teal`, `lecture-canon`.
+  - `elevare-cover` is a photograph of the Elevare volume 05 cover.
+- The people in her photographs are not named on the page.
+
+## Rights
+
+This is an unofficial **concept preview** built by [SYNCODE](https://www.teamsyncode.com) to show what a portfolio could look like. All photographs, names and likenesses belong to Raffealla Fernando and the respective photographers and subjects, and are shown here only to illustrate the design. If you are a rights holder and want something removed, please open an issue and it will be taken down. The page is marked `noindex`.
